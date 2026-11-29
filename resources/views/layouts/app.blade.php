@@ -23,13 +23,31 @@
 
         <div class="navbar-nav">
 
-            <a class="nav-link" href="{{ route('students.index') }}">
-                Students
-            </a>
+            @auth
+                <span class="nav-link text-white">
+                    Welcome, {{ auth()->user()->name }}
+                </span>
 
-            <a class="nav-link" href="{{ route('courses.index') }}">
-                Courses
-            </a>
+                <a class="nav-link" href="{{ route('students.index') }}">
+                    Students
+                </a>
+
+                <a class="nav-link" href="{{ route('courses.index') }}">
+                    Courses
+                </a>
+
+                <form method="POST" action="{{ route('logout') }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="nav-link btn btn-link">
+                        Logout
+                    </button>
+                </form>
+            @endauth
+
+            @guest
+                <a class="nav-link" href="{{ route('login') }}">Login</a>
+                <a class="nav-link" href="{{ route('register') }}">Register</a>
+            @endguest
 
         </div>
 
