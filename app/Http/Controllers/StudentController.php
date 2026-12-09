@@ -28,11 +28,52 @@ class StudentController extends Controller
         ];
     }
 
+    // Workshop 5: Display the Students page.
     public function index()
     {
-        $students = Student::latest()->paginate(10);
+        return view('students.index');
+    }
 
-        return view('students.index', compact('students'));
+    // Workshop 5: Fetch, search and paginate students.
+    public function data(Request $request)
+    {
+        // Get the search term and current page.
+        $search = $request->input('search', '');
+        $page = (int) $request->input('page', 1);
+
+        // Build the student query.
+        $query = Student::query();
+
+        // Search by student name or email.
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Get the total number of matching students.
+        $total = $query->count();
+
+        // Calculate the total number of pages.
+        $perPage = 10;
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        // Make sure the requested page is valid.
+        $page = max(1, min($page, $lastPage));
+
+        // Fetch students for the current page.
+        $students = $query->latest()
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        // Return the student data as JSON.
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
+        ]);
     }
 
     public function create()

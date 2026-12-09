@@ -85,4 +85,24 @@ class CourseController extends Controller
         return redirect()->route('courses.index')
             ->with('success', 'Course deleted successfully.');
     }
+
+    // Workshop 5: Course Search
+    public function search(Request $request)
+    {
+        // Get the search term from the request.
+        $search = $request->input('search', '');
+
+        // Build the course query based on the user's role.
+        if (auth()->user()->role === 'admin') {
+            $query = Course::query();
+        } else {
+            $query = auth()->user()->courses();
+        }
+
+        // Search for courses whose names contain the search term.
+        $courses = $query->where('name', 'like', '%' . $search . '%')->get();
+
+        // Return matching courses as JSON.
+        return response()->json($courses);
+    }
 }
