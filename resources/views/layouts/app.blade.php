@@ -7,65 +7,22 @@
 
     <title>@yield('title', 'Training Institute')</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
+<body class="flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased">
 
-<nav class="navbar navbar-expand navbar-dark bg-dark mb-4">
+    <x-navbar />
 
-    <div class="container">
+    <main class="mx-auto w-full flex-1 px-4 py-6 sm:px-6 md:py-8 lg:max-w-6xl lg:px-8">
 
-        <a class="navbar-brand" href="{{ route('students.index') }}">
-            Training Institute
-        </a>
+        <x-alert />
 
-        <div class="navbar-nav">
+        @yield('content')
 
-            @auth
-                <span class="nav-link text-white">
-                    Welcome, {{ auth()->user()->name }}
-                </span>
+    </main>
 
-                <a class="nav-link" href="{{ route('students.index') }}">
-                    Students
-                </a>
-
-                <a class="nav-link" href="{{ route('courses.index') }}">
-                    Courses
-                </a>
-
-                <form method="POST" action="{{ route('logout') }}" class="d-inline">
-                    @csrf
-                    <button type="submit" class="nav-link btn btn-link">
-                        Logout
-                    </button>
-                </form>
-            @endauth
-
-            @guest
-                <a class="nav-link" href="{{ route('login') }}">Login</a>
-                <a class="nav-link" href="{{ route('register') }}">Register</a>
-            @endguest
-
-        </div>
-
-    </div>
-
-</nav>
-
-<main class="container">
-
-    @if (session('success'))
-        <div class="alert alert-success">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @yield('content')
-
-</main>
+    <x-footer />
 
 </body>
 </html>

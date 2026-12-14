@@ -4,43 +4,74 @@
 
 @section('content')
 
-    <h1 class="h3 mb-3">{{ $course->name }}</h1>
+    <div class="mx-auto w-full max-w-3xl">
 
-    <dl class="row">
+        <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
 
-        <dt class="col-sm-3">Description</dt>
-        <dd class="col-sm-9">{{ $course->description }}</dd>
+            <div>
+                <p class="text-sm text-gray-500">Course details</p>
+                <h1 class="text-2xl font-semibold text-gray-900">{{ $course->name }}</h1>
+            </div>
 
-        <dt class="col-sm-3">Duration</dt>
-        <dd class="col-sm-9">{{ $course->duration }} weeks</dd>
+            <div class="flex flex-col gap-2 sm:flex-row">
+                <a href="{{ route('courses.index') }}" class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-100 cursor-pointer">
+                    Back
+                </a>
 
-        <dt class="col-sm-3">Fee</dt>
-        <dd class="col-sm-9">{{ number_format($course->fee, 2) }}</dd>
+                <a href="{{ route('courses.edit', $course) }}" class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer">
+                    Edit
+                </a>
+            </div>
 
-        <dt class="col-sm-3">Difficulty</dt>
-        <dd class="col-sm-9">{{ $course->difficulty }}</dd>
+        </div>
 
-        <dt class="col-sm-3">Status</dt>
-        <dd class="col-sm-9">
-            {{ $course->is_active ? 'Active' : 'Inactive' }}
-        </dd>
+        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
 
-        <dt class="col-sm-3">Created</dt>
-        <dd class="col-sm-9">{{ $course->created_at }}</dd>
+            <dl class="grid grid-cols-1 gap-6 md:grid-cols-2">
 
-        <dt class="col-sm-3">Updated</dt>
-        <dd class="col-sm-9">{{ $course->updated_at }}</dd>
+                <div class="md:col-span-2">
+                    <dt class="text-sm font-medium text-gray-500">Description</dt>
+                    <dd class="mt-1 text-gray-900">{{ $course->description }}</dd>
+                </div>
 
-    </dl>
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Duration</dt>
+                    <dd class="mt-1 text-lg font-semibold text-gray-900">{{ $course->duration }} weeks</dd>
+                </div>
 
-    <a href="{{ route('courses.edit', $course) }}"
-       class="btn btn-warning">
-        Edit
-    </a>
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Fee</dt>
+                    <dd class="mt-1 text-lg font-semibold text-gray-900">{{ number_format($course->fee, 2) }}</dd>
+                </div>
 
-    <a href="{{ route('courses.index') }}"
-       class="btn btn-secondary">
-        Back
-    </a>
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Difficulty</dt>
+                    <dd class="mt-1 text-gray-900">{{ $course->difficulty }}</dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Status</dt>
+                    <dd class="mt-1">
+                        <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium {{ $course->is_active ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-700' }}">
+                            {{ $course->is_active ? 'Active' : 'Inactive' }}
+                        </span>
+                    </dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Created</dt>
+                    <dd class="mt-1 text-sm text-gray-900">{{ $course->created_at }}</dd>
+                </div>
+
+                <div>
+                    <dt class="text-sm font-medium text-gray-500">Updated</dt>
+                    <dd class="mt-1 text-sm text-gray-900">{{ $course->updated_at }}</dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+    </div>
 
 @endsection

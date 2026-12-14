@@ -3,55 +3,31 @@
 @section('title', 'Login')
 
 @section('content')
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h2 class="mb-4">Login</h2>
+    <div class="flex items-center justify-center py-4 md:py-12">
 
-                    <form method="POST" action="{{ route('login') }}">
-                        @csrf
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input
-                                type="email"
-                                name="email"
-                                class="form-control"
-                                value="{{ old('email') }}"
-                                required
-                            >
+            <h1 class="text-2xl font-semibold text-gray-900">Login</h1>
+            <p class="mt-1 mb-6 text-sm text-gray-500">Sign in to manage students and courses.</p>
 
-                            @error('email')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
 
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input
-                                type="password"
-                                name="password"
-                                class="form-control"
-                                required
-                            >
+                <x-form-input name="email" label="Email" type="email" required />
 
-                            @error('password')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+                <x-form-input name="password" label="Password" type="password" required />
 
-                        <button type="submit" class="btn btn-primary w-100">
-                            Login
-                        </button>
-                    </form>
+                <button type="submit" class="w-full inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer">
+                    Login
+                </button>
+            </form>
 
-                    <p class="mt-3 mb-0">
-                        Don't have an account?
-                        <a href="{{ route('register') }}">Register</a>
-                    </p>
-                </div>
-            </div>
+            <p class="mt-6 text-center text-sm text-gray-600">
+                Don't have an account?
+                <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-700 hover:underline">Register</a>
+            </p>
+
         </div>
+
     </div>
 @endsection

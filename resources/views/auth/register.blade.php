@@ -3,80 +3,35 @@
 @section('title', 'Register')
 
 @section('content')
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h2 class="mb-4">Register</h2>
+    <div class="flex items-center justify-center py-4 md:py-12">
 
-                    <form method="POST" action="{{ route('register') }}">
-                        @csrf
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-                        <div class="mb-3">
-                            <label class="form-label">Name</label>
-                            <input
-                                type="text"
-                                name="name"
-                                class="form-control"
-                                value="{{ old('name') }}"
-                                required
-                            >
+            <h1 class="text-2xl font-semibold text-gray-900">Register</h1>
+            <p class="mt-1 mb-6 text-sm text-gray-500">Create an account to get started.</p>
 
-                            @error('name')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+            <form method="POST" action="{{ route('register') }}" class="space-y-5">
+                @csrf
 
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
-                            <input
-                                type="email"
-                                name="email"
-                                class="form-control"
-                                value="{{ old('email') }}"
-                                required
-                            >
+                <x-form-input name="name" label="Name" required />
 
-                            @error('email')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+                <x-form-input name="email" label="Email" type="email" required />
 
-                        <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input
-                                type="password"
-                                name="password"
-                                class="form-control"
-                                required
-                            >
-                        </div>
+                <x-form-input name="password" label="Password" type="password" required />
 
-                        <div class="mb-3">
-                            <label class="form-label">Confirm Password</label>
-                            <input
-                                type="password"
-                                name="password_confirmation"
-                                class="form-control"
-                                required
-                            >
+                <x-form-input name="password_confirmation" label="Confirm Password" type="password" required />
 
-                            @error('password')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
+                <button type="submit" class="w-full inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer">
+                    Register
+                </button>
+            </form>
 
-                        <button type="submit" class="btn btn-primary w-100">
-                            Register
-                        </button>
-                    </form>
+            <p class="mt-6 text-center text-sm text-gray-600">
+                Already have an account?
+                <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-700 hover:underline">Login</a>
+            </p>
 
-                    <p class="mt-3 mb-0">
-                        Already have an account?
-                        <a href="{{ route('login') }}">Login</a>
-                    </p>
-                </div>
-            </div>
         </div>
+
     </div>
 @endsection

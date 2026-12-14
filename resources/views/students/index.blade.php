@@ -1,71 +1,82 @@
-
 @extends('layouts.app')
 
 @section('title', 'Students')
 
 @section('content')
 
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
-        <h1 class="h3 mb-0">Students</h1>
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">View, search and manage student records.</p>
+        </div>
 
-        <a href="{{ route('students.create') }}" class="btn btn-primary">
+        <a href="{{ route('students.create') }}"
+           class="inline-flex items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300 cursor-pointer">
             + Add Student
         </a>
 
     </div>
 
-    {{-- Student Search --}}
-    <div class="mb-3">
-        <input
-            type="text"
-            id="student-search"
-            class="form-control"
-            placeholder="Search students by name or email..."
-        >
-    </div>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
 
-    <div class="table-responsive">
+        {{-- Student Search --}}
+        <div class="border-b border-gray-200 p-4">
+            <input
+                type="text"
+                id="student-search"
+                class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 md:max-w-sm"
+                placeholder="Search students by name or email..."
+            >
+        </div>
 
-        <table class="table table-striped align-middle">
+        <div class="overflow-x-auto">
 
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Date of birth</th>
-                    <th class="text-end">Actions</th>
-                </tr>
-            </thead>
+            <table class="w-full min-w-[700px] text-left text-sm">
 
-            <tbody id="student-results">
+                <thead class="bg-gray-100 text-xs uppercase tracking-wide text-gray-600">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">#</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Email</th>
+                        <th class="px-4 py-3 font-semibold">Phone</th>
+                        <th class="px-4 py-3 font-semibold">Date of birth</th>
+                        <th class="px-4 py-3 text-right font-semibold">Actions</th>
+                    </tr>
+                </thead>
 
-                <tr>
-                    <td colspan="6" class="text-center text-muted">
-                        Loading students...
-                    </td>
-                </tr>
+                <tbody id="student-results" class="divide-y divide-gray-200">
 
-            </tbody>
+                    <tr>
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-500">
+                            Loading students...
+                        </td>
+                    </tr>
 
-        </table>
+                </tbody>
 
-    </div>
+            </table>
 
-    {{-- Pagination --}}
-    <div class="d-flex justify-content-between align-items-center mt-3">
+        </div>
 
-        <button id="previous-page" class="btn btn-secondary" disabled>
-            Previous
-        </button>
+        {{-- Pagination --}}
+        <div class="flex items-center justify-between gap-3 border-t border-gray-200 px-4 py-3">
 
-        <span id="page-info">Page 1 of 1</span>
+            <button id="previous-page"
+                    class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    disabled>
+                Previous
+            </button>
 
-        <button id="next-page" class="btn btn-secondary" disabled>
-            Next
-        </button>
+            <span id="page-info" class="text-sm text-gray-600">Page 1 of 1</span>
+
+            <button id="next-page"
+                    class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+                    disabled>
+                Next
+            </button>
+
+        </div>
 
     </div>
 
@@ -107,7 +118,7 @@
 
                 studentResults.innerHTML = `
                     <tr>
-                        <td colspan="6" class="text-center text-muted">
+                        <td colspan="6" class="px-4 py-8 text-center text-gray-500">
                             No students found.
                         </td>
                     </tr>
@@ -135,48 +146,52 @@
                     : '';
 
                 return `
-                    <tr>
+                    <tr class="hover:bg-gray-50">
 
-                        <td>${id}</td>
+                        <td class="px-4 py-3 text-gray-500">${id}</td>
 
-                        <td>${name}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900">${name}</td>
 
-                        <td>${email}</td>
+                        <td class="px-4 py-3">${email}</td>
 
-                        <td>${phone}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${phone}</td>
 
-                        <td>${dateOfBirth}</td>
+                        <td class="whitespace-nowrap px-4 py-3">${dateOfBirth}</td>
 
-                        <td class="text-end">
+                        <td class="px-4 py-3">
 
-                            <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}"
-                               class="btn btn-sm btn-info">
-                                View
-                            </a>
+                            <div class="flex justify-end gap-2 whitespace-nowrap">
 
-                            <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}/edit"
-                               class="btn btn-sm btn-warning">
-                                Edit
-                            </a>
+                                <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}"
+                                   class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100">
+                                    View
+                                </a>
 
-                            <form action="${studentBaseUrl}/${encodeURIComponent(student.id)}"
-                                  method="POST"
-                                  class="d-inline"
-                                  onsubmit="return confirm('Delete this student?');">
+                                <a href="${studentBaseUrl}/${encodeURIComponent(student.id)}/edit"
+                                   class="inline-flex items-center rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-xs font-medium text-amber-800 hover:bg-amber-100">
+                                    Edit
+                                </a>
 
-                                <input type="hidden"
-                                       name="_token"
-                                       value="{{ csrf_token() }}">
+                                <form action="${studentBaseUrl}/${encodeURIComponent(student.id)}"
+                                      method="POST"
+                                      class="inline"
+                                      onsubmit="return confirm('Delete this student?');">
 
-                                <input type="hidden"
-                                       name="_method"
-                                       value="DELETE">
+                                    <input type="hidden"
+                                           name="_token"
+                                           value="{{ csrf_token() }}">
 
-                                <button class="btn btn-sm btn-danger">
-                                    Delete
-                                </button>
+                                    <input type="hidden"
+                                           name="_method"
+                                           value="DELETE">
 
-                            </form>
+                                    <button class="inline-flex items-center rounded-md border border-red-300 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100 cursor-pointer">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
 
                         </td>
 
@@ -239,7 +254,7 @@
 
                 studentResults.innerHTML = `
                     <tr>
-                        <td colspan="6" class="text-center text-danger">
+                        <td colspan="6" class="px-4 py-8 text-center text-red-600">
                             Something went wrong. Please try again.
                         </td>
                     </tr>
